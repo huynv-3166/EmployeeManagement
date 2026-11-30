@@ -47,6 +47,22 @@ curl -i -X POST 'http://localhost:8080/employees?departmentId=1' -H 'Content-Typ
 
 pgAdmin is available at `http://localhost:5050`. Sign in with `admin@example.com` / `admin123`, then connect to host `database`, port `5432`, database `employee_management`, user `employee_user`, password `employee_password`.
 
+## Module 5
+
+Employee create and update requests validate that the name is not blank and the email has a valid format. Invalid input returns HTTP 400 with field-specific messages. A missing employee returns HTTP 404, and malformed JSON returns HTTP 400.
+
+Example invalid request:
+
+```bash
+curl -i --json '{"name":"   ","email":"an@example.com"}' 'http://localhost:8080/employees?departmentId=1'
+```
+
+Expected response body:
+
+```json
+{"name":"Name must not be blank"}
+```
+
 ## Requirements
 
 Docker and Docker Compose. Java and Maven are not required on the host machine.
