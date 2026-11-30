@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/employees")
 public class EmployeeController {
@@ -47,7 +49,7 @@ public class EmployeeController {
 
     @PostMapping
     public ResponseEntity<Employee> addEmployee(
-            @RequestBody Employee employee,
+            @Valid @RequestBody Employee employee,
             @RequestParam("departmentId") Long departmentId) {
 
         Employee savedEmployee = employeeService.addEmployee(employee, departmentId);
@@ -57,7 +59,7 @@ public class EmployeeController {
     @PutMapping("/{id}")
     public Employee updateEmployee(
             @PathVariable Long id,
-            @RequestBody Employee input,
+            @Valid @RequestBody Employee input,
             @RequestParam("departmentId") Long departmentId) {
 
         return employeeService.updateEmployee(id, input, departmentId);
