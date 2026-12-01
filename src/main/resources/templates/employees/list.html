@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Employees</title>
+</head>
+
+<body>
+    <h1>Employee list</h1>
+    <nav style="display: flex; gap: 16px; margin-bottom: 12px;">
+        <a th:href="@{/employees/add}">Add employee</a>
+        <a th:href="@{/employees/find}">Search employees</a>
+    </nav>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="employee : ${employees}">
+                <td th:text="${employee.id}"></td>
+                <td th:text="${employee.name}"></td>
+                <td th:text="${employee.email}"></td>
+                <td th:text="${employee.department != null ? employee.department.name : 'No department'}"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+
+</html>

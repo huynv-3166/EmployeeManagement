@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Search employees</title>
+</head>
+
+<body>
+    <h1>Search employees</h1>
+
+    <form th:action="@{/employees/find}" method="get">
+        <label for="name">Employee name</label>
+        <input id="name" type="text" name="name" required>
+        <button type="submit">Search by name</button>
+    </form>
+
+    <form th:action="@{/employees/find}" method="get">
+        <label for="departmentId">Department</label>
+        <select id="departmentId" name="departmentId" required>
+            <option value="">Select a department</option>
+            <option th:each="department : ${departments}" th:value="${department.id}" th:text="${department.name}">
+            </option>
+        </select>
+        <button type="submit">Search by department</button>
+    </form>
+
+    <h2>Results</h2>
+
+    <p th:if="${#lists.isEmpty(employees)}">No employees found.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="employee : ${employees}">
+                <td th:text="${employee.id}"></td>
+                <td th:text="${employee.name}"></td>
+                <td th:text="${employee.email}"></td>
+                <td th:text="${employee.department != null
+                    ? employee.department.name : 'No department'}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a th:href="@{/employees/list}">Back to list</a>
+</body>
+
+</html>
