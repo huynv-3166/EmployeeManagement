@@ -63,6 +63,22 @@ Expected response body:
 {"name":"Name must not be blank"}
 ```
 
+## Module 6
+
+Thymeleaf renders employee web pages using Spring MVC controllers.
+
+Web pages:
+
+- `http://localhost:8080/employees/list`: view the employee list.
+- `http://localhost:8080/employees/add`: add an employee using a form.
+- `http://localhost:8080/employees/find`: search employees by name or department.
+
+The add form requires a name, a valid email, and a department. Create a department using the API described in Module 4 before adding an employee.
+
+After a successful submission, the application redirects to the employee list. Validation errors are displayed on the form.
+
+The search page displays matching employees or `No employees found.` when there are no matches.
+
 ## Requirements
 
 Docker and Docker Compose. Java and Maven are not required on the host machine.
