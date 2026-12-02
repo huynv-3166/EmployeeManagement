@@ -2,6 +2,8 @@ package com.example.employee_management;
 
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -9,6 +11,8 @@ import org.springframework.web.server.ResponseStatusException;
 @Service
 public class EmployeeService {
 
+    private static final Logger log
+            = LoggerFactory.getLogger(EmployeeService.class);
     private final EmployeeRepository employeeRepository;
     private final DepartmentRepository departmentRepository;
     private final UtilityService utilityService;
@@ -28,7 +32,12 @@ public class EmployeeService {
     public Employee addEmployee(Employee employee, Long departmentId) {
         employee.setName(utilityService.formatEmployeeName(employee.getName()));
         employee.setDepartment(findDepartment(departmentId));
-        return employeeRepository.save(employee);
+
+        Employee savedEmployee = employeeRepository.save(employee);
+
+        log.info("Employee created with id={}", savedEmployee.getId());
+
+        return savedEmployee;
     }
 
     public Employee getEmployee(Long id) {
@@ -46,7 +55,11 @@ public class EmployeeService {
         employee.setEmail(input.getEmail());
         employee.setDepartment(findDepartment(departmentId));
 
-        return employeeRepository.save(employee);
+        Employee savedEmployee = employeeRepository.save(employee);
+
+        log.info("Employee updated with id={}", savedEmployee.getId());
+
+        return savedEmployee;
     }
 
     public List<Employee> findByName(String name) {
@@ -63,6 +76,8 @@ public class EmployeeService {
                         HttpStatus.NOT_FOUND, "Employee not found"));
 
         employeeRepository.delete(employee);
+
+        log.info("Employee deleted with id={}", id);
     }
 
     private Department findDepartment(Long departmentId) {

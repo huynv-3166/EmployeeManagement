@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://database:5432/employee_management
+    username: employee_user
+    password: employee_password
+
+  jpa:
+    hibernate:
+      ddl-auto: update
