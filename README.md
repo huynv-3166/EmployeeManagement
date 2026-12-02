@@ -79,6 +79,37 @@ After a successful submission, the application redirects to the employee list. V
 
 The search page displays matching employees or `No employees found.` when there are no matches.
 
+## Module 7
+
+Employee creation, updates, and deletion are logged at INFO level using SLF4J.
+
+View application logs:
+
+```bash
+docker compose logs -f employee-management
+```
+
+Database configuration is separated into two profiles:
+
+- `dev`: connects to the local Docker database and uses `ddl-auto: update`.
+- `prod`: reads `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` from environment variables and uses `ddl-auto: validate`. The database schema must already exist.
+
+Docker Compose activates the `dev` profile.
+
+To test the `prod` profile locally against the existing Docker database:
+
+```bash
+docker compose run --rm -p 8081:8080 -e SPRING_PROFILES_ACTIVE=prod -e DB_URL=jdbc:postgresql://database:5432/employee_management -e DB_USERNAME=employee_user -e DB_PASSWORD=employee_password employee-management
+```
+
+In another terminal, verify the API:
+
+```bash
+curl -i http://localhost:8081/employees
+```
+
+This test uses the same database as `dev`. It does not deploy the application to a production server. Press Ctrl+C in the temporary container's terminal to stop it.
+
 ## Requirements
 
 Docker and Docker Compose. Java and Maven are not required on the host machine.
