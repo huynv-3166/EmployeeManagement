@@ -110,6 +110,22 @@ curl -i http://localhost:8081/employees
 
 This test uses the same database as `dev`. It does not deploy the application to a production server. Press Ctrl+C in the temporary container's terminal to stop it.
 
+## Module 8
+
+- `GET /employees/count` returns the total number of employees.
+- Caffeine caches the count for 60 seconds. Employee changes do not immediately refresh the cached count.
+- A scheduled task logs `System running` every 30 seconds.
+- `GET /actuator/health` reports application health.
+
+Verify the endpoints:
+
+```bash
+curl -i http://localhost:8080/employees/count
+curl -i http://localhost:8080/actuator/health
+```
+
+To verify caching, request the count, add an employee, and request the count again before the 60-second expiry. The cached count remains unchanged. After expiry, the next request retrieves the updated count from PostgreSQL.
+
 ## Requirements
 
 Docker and Docker Compose. Java and Maven are not required on the host machine.

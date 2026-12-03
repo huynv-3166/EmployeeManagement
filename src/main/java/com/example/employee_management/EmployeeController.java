@@ -70,4 +70,9 @@ public class EmployeeController {
     public void deleteEmployee(@PathVariable Long id) {
         employeeService.deleteEmployee(id);
     }
+
+    @GetMapping("/count")
+    public long countEmployees() {
+        return employeeService.countEmployees();
+    }
 }
