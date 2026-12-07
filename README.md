@@ -126,6 +126,61 @@ curl -i http://localhost:8080/actuator/health
 
 To verify caching, request the count, add an employee, and request the count again before the 60-second expiry. The cached count remains unchanged. After expiry, the next request retrieves the updated count from PostgreSQL.
 
+## Module 9
+
+Accounts are stored in PostgreSQL with BCrypt password hashes.
+
+- Registration creates accounts with the USER role.
+- USER can view employees through GET /employees and /employees/list.
+- ADMIN can manage employees and access other management endpoints.
+- Browser login uses /login. API requests support HTTP Basic authentication.
+- State-changing requests require a session cookie and CSRF token, except registration.
+
+### Register an account
+
+```bash
+curl -i -X POST http://localhost:8080/auth/register -H 'Content-Type: application/json' -d '{"username":"user01","password":"user1"}'
+```
+
+Open http://localhost:8080/login to sign in.
+
+### Prepare a local administrator
+
+Register another account:
+
+```bash
+curl -i -X POST http://localhost:8080/auth/register -H 'Content-Type: application/json' -d '{"username":"admin01","password":"admin1"}'
+```
+
+Grant ADMIN through database administration:
+
+```bash
+docker compose exec database psql -U employee_user -d employee_management -c "UPDATE app_users SET role = 'ADMIN' WHERE username = 'admin01';"
+```
+
+These are local practice credentials. Accounts persist in the database; registration returns HTTP 409 if the username already exists.
+
+### Verify access
+
+```bash
+curl -i -u user01:user1 http://localhost:8080/employees
+curl -i -u user01:user1 http://localhost:8080/departments
+curl -i -u admin01:admin1 http://localhost:8080/departments
+```
+
+Expected statuses: 200, 403, and 200.
+
+For POST, PUT, and DELETE requests, obtain a CSRF token:
+
+```bash
+curl -u admin01:admin1 -c /tmp/employee-admin-cookies.txt http://localhost:8080/auth/csrf
+```
+
+Send the returned token using the X-CSRF-TOKEN header and the saved cookie using curl -b.
+
+API examples in earlier modules now require authentication and the appropriate role. State-changing examples also require CSRF protection.
+Registration validates nonblank credentials, limits usernames to 100 characters and passwords to 72 UTF-8 bytes, and returns HTTP 409 for duplicate usernames, including concurrent registrations.
+
 ## Requirements
 
 Docker and Docker Compose. Java and Maven are not required on the host machine.
@@ -134,11 +189,15 @@ Docker and Docker Compose. Java and Maven are not required on the host machine.
 
 From the repository root, run:
 
-    docker compose up --build
+```bash
+docker compose up --build
+```
 
-In another terminal, verify the API:
+After preparing the administrator account as described in Module 9, verify the API in another terminal:
 
-    curl http://localhost:8080/hello
+```bash
+curl -u admin01:admin1 http://localhost:8080/hello
+```
 
 Expected response: Hello World.
 
