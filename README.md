@@ -181,6 +181,25 @@ Send the returned token using the X-CSRF-TOKEN header and the saved cookie using
 API examples in earlier modules now require authentication and the appropriate role. State-changing examples also require CSRF protection.
 Registration validates nonblank credentials, limits usernames to 100 characters and passwords to 72 UTF-8 bytes, and returns HTTP 409 for duplicate usernames, including concurrent registrations.
 
+## Module 10
+
+Employee statistics are available to ADMIN users:
+
+- `GET /api/employees/statistics`: returns statistics as JSON.
+- `/employees/statistics`: displays statistics using Thymeleaf.
+
+The report includes the total employee count and the employee count for each department, including departments with no employees.
+
+Department counts are calculated using a JPQL query with LEFT JOIN and GROUP BY. The total employee count reuses the 60-second cache from Module 8, while department counts are queried on each request. These values may temporarily differ after employee changes.
+
+Verify the API:
+
+```bash
+curl -i -u admin01:admin1 http://localhost:8080/api/employees/statistics
+```
+
+Expected status: HTTP 200. Requests with the USER role return HTTP 403.
+
 ## Package Structure
 
 Source packages are organized under `com.example.employee_management`:
@@ -195,6 +214,7 @@ Source packages are organized under `com.example.employee_management`:
 | common | Shared formatting services and exception handling |
 | scheduling | Scheduled background tasks |
 | hello | Introductory Hello World endpoint |
+| reporting | Employee statistics queries, report data, services, and controllers |
 
 `EmployeeManagementApplication` remains in the root package so Spring can discover components, entities, and repositories in its subpackages.
 
