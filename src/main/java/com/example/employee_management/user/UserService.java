@@ -1,4 +1,4 @@
-package com.example.employee_management;
+package com.example.employee_management.user;
 
 import java.nio.charset.StandardCharsets;
 
@@ -7,6 +7,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+
+import com.example.employee_management.auth.RegisterRequest;
 
 @Service
 public class UserService {

@@ -1,4 +1,4 @@
-package com.example.employee_management;
+package com.example.employee_management.employee;
 
 import java.util.List;
 
@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+
+import com.example.employee_management.department.DepartmentRepository;
 
 import jakarta.validation.Valid;
 

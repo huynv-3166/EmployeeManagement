@@ -1,4 +1,4 @@
-package com.example.employee_management;
+package com.example.employee_management.auth;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.security.web.csrf.CsrfToken;
@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.example.employee_management.user.UserService;
 
 import jakarta.validation.Valid;
 

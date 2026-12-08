@@ -1,9 +1,12 @@
-package com.example.employee_management;
+package com.example.employee_management.auth;
 
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+
+import com.example.employee_management.user.User;
+import com.example.employee_management.user.UserRepository;
 
 @Service
 public class DatabaseUserDetailsService implements UserDetailsService {

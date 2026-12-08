@@ -1,4 +1,6 @@
-package com.example.employee_management;
+package com.example.employee_management.employee;
+
+import com.example.employee_management.department.Department;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
