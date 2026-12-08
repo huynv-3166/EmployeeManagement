@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Employee statistics</title>
+</head>
+
+<body>
+    <h1>Employee statistics</h1>
+
+    <p>
+        Total employees:
+        <strong th:text="${statistics.totalEmployees}"></strong>
+    </p>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Department ID</th>
+                <th>Department</th>
+                <th>Employee count</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="department : ${statistics.departments}">
+                <td th:text="${department.departmentId}"></td>
+                <td th:text="${department.departmentName}"></td>
+                <td th:text="${department.employeeCount}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>Total employee count is cached for 60 seconds.</p>
+
+    <a th:href="@{/employees/list}">Back to employee list</a>
+</body>
+
+</html>
