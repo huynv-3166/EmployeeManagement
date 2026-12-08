@@ -1,4 +1,6 @@
-package com.example.employee_management;
+package com.example.employee_management.auth;
+
+import com.example.employee_management.user.User;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

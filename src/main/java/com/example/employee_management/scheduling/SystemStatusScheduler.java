@@ -1,4 +1,4 @@
-package com.example.employee_management;
+package com.example.employee_management.scheduling;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

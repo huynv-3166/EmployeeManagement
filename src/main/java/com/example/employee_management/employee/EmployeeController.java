@@ -1,4 +1,4 @@
-package com.example.employee_management;
+package com.example.employee_management.employee;
 
 import java.util.List;
 

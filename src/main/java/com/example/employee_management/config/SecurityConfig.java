@@ -1,4 +1,4 @@
-package com.example.employee_management;
+package com.example.employee_management.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

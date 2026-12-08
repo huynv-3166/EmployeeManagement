@@ -1,4 +1,4 @@
-package com.example.employee_management;
+package com.example.employee_management.common;
 
 import org.springframework.stereotype.Service;
 

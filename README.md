@@ -181,6 +181,23 @@ Send the returned token using the X-CSRF-TOKEN header and the saved cookie using
 API examples in earlier modules now require authentication and the appropriate role. State-changing examples also require CSRF protection.
 Registration validates nonblank credentials, limits usernames to 100 characters and passwords to 72 UTF-8 bytes, and returns HTTP 409 for duplicate usernames, including concurrent registrations.
 
+## Package Structure
+
+Source packages are organized under `com.example.employee_management`:
+
+| Package | Responsibility |
+| --- | --- |
+| auth | Registration endpoints, request data, and authentication lookup |
+| user | User accounts, roles, and account persistence |
+| employee | Employee entities, services, repositories, and controllers |
+| department | Department entities, repositories, and controllers |
+| config | Bean definitions, security, caching, and scheduling configuration |
+| common | Shared formatting services and exception handling |
+| scheduling | Scheduled background tasks |
+| hello | Introductory Hello World endpoint |
+
+`EmployeeManagementApplication` remains in the root package so Spring can discover components, entities, and repositories in its subpackages.
+
 ## Requirements
 
 Docker and Docker Compose. Java and Maven are not required on the host machine.
