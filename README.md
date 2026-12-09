@@ -91,8 +91,10 @@ docker compose logs -f employee-management
 
 Database configuration is separated into two profiles:
 
-- `dev`: connects to the local Docker database and uses `ddl-auto: update`.
-- `prod`: reads `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` from environment variables and uses `ddl-auto: validate`. The database schema must already exist.
+- `dev`: connects to the local Docker database.
+- `prod`: reads `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` from environment variables.
+
+Both profiles use Flyway migrations to manage the schema and `ddl-auto: validate` to check entity mappings.
 
 Docker Compose activates the `dev` profile.
 
@@ -105,7 +107,7 @@ docker compose run --rm -p 8081:8080 -e SPRING_PROFILES_ACTIVE=prod -e DB_URL=jd
 In another terminal, verify the API:
 
 ```bash
-curl -i http://localhost:8081/employees
+curl -i -u admin01:admin1 http://localhost:8081/employees
 ```
 
 This test uses the same database as `dev`. It does not deploy the application to a production server. Press Ctrl+C in the temporary container's terminal to stop it.
@@ -217,6 +219,50 @@ Source packages are organized under `com.example.employee_management`:
 | reporting | Employee statistics queries, report data, services, and controllers |
 
 `EmployeeManagementApplication` remains in the root package so Spring can discover components, entities, and repositories in its subpackages.
+
+## Database Migrations
+
+Flyway manages database schema changes using SQL files in:
+
+```text
+src/main/resources/db/migration
+```
+
+On an empty database, Flyway runs `V1__create_initial_schema.sql` to create the initial tables. Both dev and prod use Hibernate schema validation after migrations.
+
+For future schema changes, add a new versioned migration. Do not edit migrations already applied to a database.
+
+### Adopt an existing database
+
+Use this procedure only for the existing pre-Flyway schema that has been verified to match V1. Back up the database first.
+
+Stop the application:
+
+```bash
+docker compose stop employee-management
+```
+
+Build the image:
+
+```bash
+docker compose build employee-management
+```
+
+Run once with baseline enabled:
+
+```bash
+docker compose run --rm -e SPRING_FLYWAY_BASELINE_ON_MIGRATE=true -e SPRING_FLYWAY_BASELINE_VERSION=1 employee-management
+```
+
+After successful startup, press Ctrl+C and start normally:
+
+```bash
+docker compose up -d employee-management
+```
+
+Baseline records version 1 without executing V1 on the existing database. It does not verify that the existing schema matches V1. Do not enable automatic baseline permanently.
+
+Migration history is stored in `flyway_schema_history`.
 
 ## Requirements
 
