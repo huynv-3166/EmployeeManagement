@@ -49,20 +49,20 @@ public class EmployeeController {
 
     @PostMapping
     public ResponseEntity<Employee> addEmployee(
-            @Valid @RequestBody Employee employee,
+            @Valid @RequestBody EmployeeRequest request,
             @RequestParam("departmentId") Long departmentId) {
 
-        Employee savedEmployee = employeeService.addEmployee(employee, departmentId);
+        Employee savedEmployee = employeeService.addEmployee(request, departmentId);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedEmployee);
     }
 
     @PutMapping("/{id}")
     public Employee updateEmployee(
             @PathVariable Long id,
-            @Valid @RequestBody Employee input,
+            @Valid @RequestBody EmployeeRequest request,
             @RequestParam("departmentId") Long departmentId) {
 
-        return employeeService.updateEmployee(id, input, departmentId);
+        return employeeService.updateEmployee(id, request, departmentId);
     }
 
     @DeleteMapping("/{id}")
