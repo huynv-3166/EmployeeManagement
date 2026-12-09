@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/departments")
 public class DepartmentController {
@@ -26,7 +28,10 @@ public class DepartmentController {
     }
 
     @PostMapping
-    public ResponseEntity<Department> addDepartment(@RequestBody Department department) {
+    public ResponseEntity<Department> addDepartment(@Valid @RequestBody DepartmentRequest request) {
+        Department department = new Department();
+        department.setName(request.name());
+
         Department savedDepartment = departmentRepository.save(department);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedDepartment);
     }

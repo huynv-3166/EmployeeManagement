@@ -36,14 +36,14 @@ public class EmployeePageController {
 
     @GetMapping("/add")
     public String showAddForm(Model model) {
-        model.addAttribute("employee", new Employee());
+        model.addAttribute("employee", new EmployeeRequest("", ""));
         model.addAttribute("departments", departmentRepository.findAll());
         return "employees/add";
     }
 
     @PostMapping("/add")
     public String addEmployee(
-            @Valid @ModelAttribute("employee") Employee employee,
+            @Valid @ModelAttribute("employee") EmployeeRequest request,
             BindingResult bindingResult,
             @RequestParam("departmentId") Long departmentId,
             Model model) {
@@ -52,7 +52,7 @@ public class EmployeePageController {
             return "employees/add";
         }
 
-        employeeService.addEmployee(employee, departmentId);
+        employeeService.addEmployee(request, departmentId);
         return "redirect:/employees/list";
     }
 

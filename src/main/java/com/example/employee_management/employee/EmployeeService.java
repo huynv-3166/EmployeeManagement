@@ -39,8 +39,11 @@ public class EmployeeService {
         return employeeRepository.count();
     }
 
-    public Employee addEmployee(Employee employee, Long departmentId) {
-        employee.setName(utilityService.formatEmployeeName(employee.getName()));
+    public Employee addEmployee(EmployeeRequest request, Long departmentId) {
+        Employee employee = new Employee();
+
+        employee.setName(utilityService.formatEmployeeName(request.name()));
+        employee.setEmail(request.email());
         employee.setDepartment(findDepartment(departmentId));
 
         Employee savedEmployee = employeeRepository.save(employee);
@@ -56,13 +59,13 @@ public class EmployeeService {
                         HttpStatus.NOT_FOUND, "Employee not found"));
     }
 
-    public Employee updateEmployee(Long id, Employee input, Long departmentId) {
+    public Employee updateEmployee(Long id, EmployeeRequest request, Long departmentId) {
         Employee employee = employeeRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Employee not found"));
 
-        employee.setName(utilityService.formatEmployeeName(input.getName()));
-        employee.setEmail(input.getEmail());
+        employee.setName(utilityService.formatEmployeeName(request.name()));
+        employee.setEmail(request.email());
         employee.setDepartment(findDepartment(departmentId));
 
         Employee savedEmployee = employeeRepository.save(employee);
