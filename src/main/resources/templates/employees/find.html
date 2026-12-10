@@ -1,41 +1,41 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
 
 <head>
     <meta charset="UTF-8">
-    <title>Search employees</title>
+    <title th:text="#{employees.search.title}"></title>
 </head>
 
 <body>
-    <h1>Search employees</h1>
+    <h1 th:text="#{employees.search.title}"></h1>
 
     <form th:action="@{/employees/find}" method="get">
-        <label for="name">Employee name</label>
+        <label for="name" th:text="#{search.employee-name}"></label>
         <input id="name" type="text" name="name" required>
-        <button type="submit">Search by name</button>
+        <button type="submit" th:text="#{search.by-name}"></button>
     </form>
 
     <form th:action="@{/employees/find}" method="get">
-        <label for="departmentId">Department</label>
+        <label for="departmentId" th:text="#{label.department}"></label>
         <select id="departmentId" name="departmentId" required>
-            <option value="">Select a department</option>
+            <option value="" th:text="#{department.select}"></option>
             <option th:each="department : ${departments}" th:value="${department.id}" th:text="${department.name}">
             </option>
         </select>
-        <button type="submit">Search by department</button>
+        <button type="submit" th:text="#{search.by-department}"></button>
     </form>
 
-    <h2>Results</h2>
+    <h2 th:text="#{search.results}"></h2>
 
-    <p th:if="${#lists.isEmpty(employees)}">No employees found.</p>
+    <p th:if="${#lists.isEmpty(employees)}" th:text="#{search.no-results}"></p>
 
     <table>
         <thead>
             <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Department</th>
+                <th th:text="#{label.id}"></th>
+                <th th:text="#{label.name}"></th>
+                <th th:text="#{label.email}"></th>
+                <th th:text="#{label.department}"></th>
             </tr>
         </thead>
         <tbody>
@@ -43,13 +43,14 @@
                 <td th:text="${employee.id}"></td>
                 <td th:text="${employee.name}"></td>
                 <td th:text="${employee.email}"></td>
-                <td th:text="${employee.department != null
-                    ? employee.department.name : 'No department'}"></td>
+                <td th:text="${employee.department != null}
+                    ? ${employee.department.name}
+                    : #{label.no-department}"></td>
             </tr>
         </tbody>
     </table>
 
-    <a th:href="@{/employees/list}">Back to list</a>
+    <a th:href="@{/employees/list}" th:text="#{action.back-to-list}"></a>
 </body>
 
 </html>

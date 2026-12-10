@@ -5,10 +5,10 @@ import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.cache.annotation.Cacheable;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
+import com.example.employee_management.common.BusinessException;
+import com.example.employee_management.common.ErrorCode;
 import com.example.employee_management.common.UtilityService;
 import com.example.employee_management.department.Department;
 import com.example.employee_management.department.DepartmentRepository;
@@ -55,15 +55,14 @@ public class EmployeeService {
 
     public Employee getEmployee(Long id) {
         return employeeRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Employee not found"));
+                .orElseThrow(()
+                        -> new BusinessException(ErrorCode.EMPLOYEE_NOT_FOUND));
     }
 
     public Employee updateEmployee(Long id, EmployeeRequest request, Long departmentId) {
         Employee employee = employeeRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Employee not found"));
-
+                .orElseThrow(()
+                        -> new BusinessException(ErrorCode.EMPLOYEE_NOT_FOUND));
         employee.setName(utilityService.formatEmployeeName(request.name()));
         employee.setEmail(request.email());
         employee.setDepartment(findDepartment(departmentId));
@@ -85,8 +84,8 @@ public class EmployeeService {
 
     public void deleteEmployee(Long id) {
         Employee employee = employeeRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Employee not found"));
+                .orElseThrow(()
+                        -> new BusinessException(ErrorCode.EMPLOYEE_NOT_FOUND));
 
         employeeRepository.delete(employee);
 
@@ -95,7 +94,7 @@ public class EmployeeService {
 
     private Department findDepartment(Long departmentId) {
         return departmentRepository.findById(departmentId)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Department not found"));
+                .orElseThrow(()
+                        -> new BusinessException(ErrorCode.DEPARTMENT_NOT_FOUND));
     }
 }

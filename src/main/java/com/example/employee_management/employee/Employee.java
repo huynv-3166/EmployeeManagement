@@ -20,11 +20,11 @@ public class Employee {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "Name must not be blank")
+    @NotBlank(message = "{employee.name.required}")
     private String name;
 
-    @NotBlank(message = "Email must not be blank")
-    @Email(message = "Email must be valid")
+    @NotBlank(message = "{employee.email.required}")
+    @Email(message = "{employee.email.invalid}")
     private String email;
 
     @ManyToOne
