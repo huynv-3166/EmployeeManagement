@@ -16,7 +16,7 @@ public class SecurityConfig {
 
         http
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/auth/register", "/error").permitAll()
+                        .requestMatchers("/auth/register", "/login", "/error").permitAll()
                         .requestMatchers("/auth/csrf").authenticated()
                         .requestMatchers(HttpMethod.GET,
                                 "/employees", "/employees/list")
@@ -24,6 +24,9 @@ public class SecurityConfig {
                         .anyRequest().hasRole("ADMIN"))
                 .formLogin(form -> form
                         .defaultSuccessUrl("/employees/list", true)
+                        .failureHandler((request, response, exception)
+                                -> response.sendRedirect(
+                                        request.getContextPath() + "/login?error"))
                         .permitAll())
                 .httpBasic(Customizer.withDefaults())
                 .csrf(csrf -> csrf

@@ -220,6 +220,42 @@ Source packages are organized under `com.example.employee_management`:
 
 `EmployeeManagementApplication` remains in the root package so Spring can discover components, entities, and repositories in its subpackages.
 
+## JDBC Sessions
+
+Spring Session JDBC stores sessions in PostgreSQL using tables created by Flyway V2:
+
+- `spring_session`: session metadata.
+- `spring_session_attributes`: serialized session attributes.
+
+Spring Session schema initialization is disabled because Flyway manages these tables.
+
+The session cookie is named `SESSION`. Users must sign in again once after upgrading from the previous in-memory sessions.
+
+Unexpired sessions and CSRF tokens survive application restarts and can be shared by application instances using the same database and compatible session configuration.
+
+Failed form logins redirect to `/login?error` without saving the authentication exception in the session.
+
+### Verify session persistence
+
+1. Sign in through `/login`.
+2. Restart only the application:
+
+```bash
+docker compose restart employee-management
+```
+
+3. Wait for application startup, then reload `/employees/list` in the same browser. The user should remain signed in.
+
+To test CSRF sharing, start another instance:
+
+```bash
+docker compose run --rm -p 8081:8080 employee-management
+```
+
+Obtain a CSRF token and session cookie from port 8080, then send both with an authenticated POST request to port 8081. The request should succeed.
+
+Press Ctrl+C in the second instance's terminal to stop the temporary container.
+
 ## Database Migrations
 
 Flyway manages database schema changes using SQL files in:
