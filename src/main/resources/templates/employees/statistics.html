@@ -1,25 +1,25 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}">
 
 <head>
     <meta charset="UTF-8">
-    <title>Employee statistics</title>
+    <title th:text="#{statistics.title}"></title>
 </head>
 
 <body>
-    <h1>Employee statistics</h1>
+    <h1 th:text="#{statistics.title}"></h1>
 
     <p>
-        Total employees:
+        <span th:text="#{statistics.total}"></span>
         <strong th:text="${statistics.totalEmployees}"></strong>
     </p>
 
     <table border="1">
         <thead>
             <tr>
-                <th>Department ID</th>
-                <th>Department</th>
-                <th>Employee count</th>
+                <th th:text="#{statistics.department-id}"></th>
+                <th th:text="#{label.department}"></th>
+                <th th:text="#{statistics.employee-count}"></th>
             </tr>
         </thead>
         <tbody>
@@ -31,9 +31,9 @@
         </tbody>
     </table>
 
-    <p>Total employee count is cached for 60 seconds.</p>
+    <p th:text="#{statistics.cache-note}"></p>
 
-    <a th:href="@{/employees/list}">Back to employee list</a>
+    <a th:href="@{/employees/list}" th:text="#{action.back-to-list}"></a>
 </body>
 
 </html>

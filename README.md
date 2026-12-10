@@ -202,6 +202,42 @@ curl -i -u admin01:admin1 http://localhost:8080/api/employees/statistics
 
 Expected status: HTTP 200. Requests with the USER role return HTTP 403.
 
+## Internationalization
+
+Application validation messages, business errors, and employee page labels support English and Vietnamese.
+
+The language is selected using the `Accept-Language` request header:
+
+- `en`: English.
+- `vi`: Vietnamese.
+- Missing or unsupported language: English.
+
+Translations are stored in `messages.properties` and `messages_vi.properties`.
+
+Business services throw `BusinessException` with an `ErrorCode`. The global exception handler maps the code to an HTTP status and resolves the translated message.
+
+Verify Vietnamese validation:
+
+```bash
+curl -i -H 'Accept-Language: vi' --json '{"username":"","password":""}' http://localhost:8080/auth/register
+```
+
+Verify a translated business error:
+
+```bash
+curl -i -u admin01:admin1 -H 'Accept-Language: vi' http://localhost:8080/employees/999999
+```
+
+View translated HTML:
+
+```bash
+curl -u admin01:admin1 -H 'Accept-Language: vi' http://localhost:8080/employees/list
+```
+
+For browser pages, configure the browser's preferred language. A `lang` query parameter is not supported.
+
+Database values, browser-native validation messages, and Spring Security's default login/error pages are not translated by these application message bundles.
+
 ## Package Structure
 
 Source packages are organized under `com.example.employee_management`:

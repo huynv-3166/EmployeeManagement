@@ -4,10 +4,10 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
 public record EmployeeRequest(
-        @NotBlank(message = "Name must not be blank")
+        @NotBlank(message = "{employee.name.required}")
         String name,
-        @NotBlank(message = "Email must not be blank")
-        @Email(message = "Email must be valid")
+        @NotBlank(message = "{employee.email.required}")
+        @Email(message = "{employee.email.invalid}")
         String email
         ) {
 

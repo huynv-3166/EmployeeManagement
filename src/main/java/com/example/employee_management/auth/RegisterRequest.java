@@ -6,11 +6,11 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 public record RegisterRequest(
-        @NotBlank(message = "Username must not be blank")
+        @NotBlank(message = "{auth.username.required}")
         @Size(max = User.MAX_USERNAME_LENGTH,
-                message = "Username must not exceed 100 characters")
+                message = "{auth.username.too-long}")
         String username,
-        @NotBlank(message = "Password must not be blank")
+        @NotBlank(message = "{auth.password.required}")
         String password
         ) {
 
